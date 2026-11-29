@@ -333,7 +333,7 @@ The rebuild was executed in six sequential phases:
 
 - **File Path & Role:** `/.github/workflows/deploy.yml` — GitHub Actions CI/CD pipeline that validates syntax, coding standards, and payload budget before building and deploying to Vercel Production.
 - **Key Contents / Exports / Selectors:**
-  - Triggers: `push` to `main` and manual `workflow_dispatch`.
+  - Triggers: manual `workflow_dispatch` only (automatic `push` trigger disabled because Vercel native GitHub integration handles production deployments on `main`).
   - Job `validate-and-deploy` on `ubuntu-latest` with Node 20:
     1. Parses `package.json`, `vercel.json`, and `manifest.json`.
     2. Runs Node syntax checks (`--check`) across all `js/*.js`, `sw.js`, and `scripts/build.mjs`.

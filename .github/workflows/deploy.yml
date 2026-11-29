@@ -1,9 +1,7 @@
 name: Validate and Deploy to Vercel
 
+# Automatic push trigger disabled because Vercel native GitHub integration deploys main automatically.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 jobs:
