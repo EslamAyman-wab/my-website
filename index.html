@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أكاديمية مستر إسلام - ICT | بوابة تسجيل الطلاب</title>
+  <meta name="description" content="البوابة الرسمية لتسجيل طلاب أكاديمية مستر إسلام لمادة تكنولوجيا المعلومات والاتصالات (ICT) للمرحلتين الابتدائية والإعدادية عبر gvara.site.">
+  <meta name="keywords" content="أكاديمية مستر إسلام, ICT, تكنولوجيا المعلومات والاتصالات, تسجيل الطلاب, المرحلة الابتدائية, المرحلة الإعدادية, gvara.site">
+  <meta name="author" content="أكاديمية مستر إسلام - ICT">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f4c81">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://gvara.site/">
+
+  <!-- Open Graph & Twitter Card metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:url" content="https://gvara.site/">
+  <meta property="og:site_name" content="أكاديمية مستر إسلام - ICT">
+  <meta property="og:title" content="أكاديمية مستر إسلام - ICT | بوابة تسجيل الطلاب">
+  <meta property="og:description" content="سجّل الآن في مجموعات مادة تكنولوجيا المعلومات والاتصالات (ICT) للصفوف من الرابع الابتدائي حتى الثاني الإعدادي بخطوات بسيطة وسريعة.">
+  <meta property="og:image" content="https://gvara.site/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="أكاديمية مستر إسلام - ICT | بوابة تسجيل الطلاب">
+  <meta name="twitter:description" content="بوابة التسجيل الرسمية لطلاب أكاديمية مستر إسلام لمادة ICT للمرحلتين الابتدائية والإعدادية.">
+  <meta name="twitter:image" content="https://gvara.site/og-image.png">
+
+  <!-- Inline SVG data-URI favicon to prevent 404 requests -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c81'/%3E%3Cpath d='M32 14L10 25l22 11 22-11-22-11zm-13 17v11c0 4 6 8 13 8s13-4 13-8V31l-13 6.5L19 31z' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='38' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Cairo Arabic font with display=swap and offline system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Modular stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-badge" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+        <span>بوابة التسجيل الإلكترونية</span>
+      </div>
+      <h1 id="site-name-heading" class="site-title">أكاديمية مستر إسلام - ICT</h1>
+      <p class="site-subtitle">مرحباً بك! اختر صفك الدراسي وسجّل بياناتك للانضمام إلى مجموعات مادة تكنولوجيا المعلومات والاتصالات.</p>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-container">
+    <!-- 3-step progress indicator -->
+    <nav class="stepper" aria-label="خطوات التسجيل">
+      <ol class="stepper-list">
+        <li id="step-1" class="stepper-item is-active" aria-current="step">
+          <span class="stepper-num" aria-hidden="true">1</span>
+          <span>اختيار المرحلة</span>
+        </li>
+        <li id="step-2" class="stepper-item">
+          <span class="stepper-num" aria-hidden="true">2</span>
+          <span>بيانات الطالب</span>
+        </li>
+        <li id="step-3" class="stepper-item">
+          <span class="stepper-num" aria-hidden="true">3</span>
+          <span>تأكيد التسجيل</span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Screen 1: Stage & Grade Selection -->
+    <section id="view-stage-select" class="panel" aria-labelledby="heading-stage-select">
+      <h2 id="heading-stage-select" class="panel-heading" tabindex="-1">اختر الصف الدراسي</h2>
+      <p class="panel-desc">اضغط على الصف الدراسي المناسب للطالب للانتقال مباشرة إلى استمارة التسجيل.</p>
+      <div id="stage-cards-container" class="stage-grid" role="group" aria-label="الصفوف الدراسية المتاحة"></div>
+    </section>
+
+    <!-- Screen 2: Student Registration Form -->
+    <section id="view-form-input" class="panel" aria-labelledby="heading-form-input" hidden>
+      <div class="form-topbar">
+        <button id="btn-back-stage" type="button" class="btn-back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+          <span>تغيير المرحلة</span>
+        </button>
+        <span id="selected-stage-chip" class="selected-chip" aria-live="polite"></span>
+      </div>
+
+      <h2 id="heading-form-input" class="panel-heading" tabindex="-1">بيانات تسجيل الطالب</h2>
+      <p class="panel-desc">يرجى تعبئة جميع الحقول بدقة. سيتم تفعيل زر الإرسال فور استكمال البيانات بشكل صحيح.</p>
+
+      <form id="registration-form" class="form-grid" novalidate>
+        <div class="field-group">
+          <label for="input-name" class="field-label">
+            الاسم الرباعي <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="input-name"
+            name="name"
+            type="text"
+            class="field-control"
+            dir="auto"
+            autocomplete="name"
+            placeholder="مثال: أحمد محمد علي حسن"
+            required
+            aria-required="true"
+            aria-describedby="hint-name error-name"
+          >
+          <p id="hint-name" class="field-hint">باللغة العربية فقط (3 كلمات على الأقل، وكل كلمة حرفين فأكثر).</p>
+          <p id="error-name" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-row-two">
+          <div class="field-group">
+            <label for="select-grade" class="field-label">
+              الصف الدراسي <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="select-grade"
+              name="grade"
+              class="field-control"
+              required
+              aria-required="true"
+              aria-describedby="error-grade"
+            >
+              <option value="">اختر الصف الدراسي...</option>
+            </select>
+            <p id="error-grade" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <fieldset class="radio-fieldset">
+              <legend class="radio-legend">
+                نوع التعليم <span class="required-mark" aria-hidden="true">*</span>
+              </legend>
+              <div
+                id="group-edu-type"
+                class="radio-group"
+                role="radiogroup"
+                aria-required="true"
+                aria-describedby="error-edu-type"
+              >
+                <label class="radio-card">
+                  <input type="radio" name="eduType" value="عربي" required>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span>عربي</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="eduType" value="لغات" required>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span>لغات</span>
+                </label>
+              </div>
+            </fieldset>
+            <p id="error-edu-type" class="field-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="form-row-two">
+          <div class="field-group">
+            <label for="input-student-phone" class="field-label">
+              رقم هاتف الطالب <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="input-student-phone"
+              name="studentPhone"
+              type="tel"
+              inputmode="numeric"
+              dir="ltr"
+              autocomplete="tel-national"
+              class="field-control"
+              placeholder="01012345678"
+              maxlength="16"
+              required
+              aria-required="true"
+              aria-describedby="hint-student-phone error-student-phone"
+            >
+            <p id="hint-student-phone" class="field-hint">11 رقماً مصرياً (يُسمح بوضع رقم ولي الأمر لطلاب الابتدائي).</p>
+            <p id="error-student-phone" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="input-parent-phone" class="field-label">
+              رقم هاتف ولي الأمر <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="input-parent-phone"
+              name="parentPhone"
+              type="tel"
+              inputmode="numeric"
+              dir="ltr"
+              autocomplete="tel-national"
+              class="field-control"
+              placeholder="01112345678"
+              maxlength="16"
+              required
+              aria-required="true"
+              aria-describedby="hint-parent-phone error-parent-phone"
+            >
+            <p id="hint-parent-phone" class="field-hint">11 رقماً مصرياً يبدأ بـ 010 أو 011 أو 012 أو 015.</p>
+            <p id="error-parent-phone" class="field-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="select-school" class="field-label">
+            المدرسة <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="select-school"
+            name="school"
+            class="field-control"
+            required
+            aria-required="true"
+            aria-describedby="error-school"
+          >
+            <option value="">اختر المدرسة...</option>
+          </select>
+          <p id="error-school" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div id="group-other-school" class="field-group" hidden>
+          <label for="input-other-school" class="field-label">
+            اسم المدرسة <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="input-other-school"
+            name="otherSchool"
+            type="text"
+            dir="auto"
+            class="field-control"
+            placeholder="اكتب اسم مدرستك بالكامل"
+            aria-describedby="error-other-school"
+          >
+          <p id="error-other-school" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-actions">
+          <button id="btn-submit" type="submit" class="btn btn-primary" disabled>
+            <span id="submit-spinner" class="spinner" aria-hidden="true" hidden></span>
+            <span id="submit-label">تأكيد وإرسال التسجيل</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Screen 3: Registration Confirmation -->
+    <section id="view-success" class="panel success-panel" aria-labelledby="heading-success" hidden>
+      <div class="success-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+      </div>
+      <h2 id="heading-success" class="panel-heading" tabindex="-1">تم تسجيل الطالب بنجاح!</h2>
+      <p class="panel-desc">تم استلام بياناتك بنجاح. انضم الآن إلى قناة ومجتمع الواتساب لمتابعة المواعيد والملفات الدراسية.</p>
+
+      <div class="summary-card" aria-label="ملخص بيانات التسجيل">
+        <div class="summary-row">
+          <span class="summary-key">اسم الطالب:</span>
+          <span id="summary-student-name" class="summary-val"></span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-key">الصف الدراسي:</span>
+          <span id="summary-student-grade" class="summary-val"></span>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5l-.44.52c-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.11 1.34 2.41 1.49.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+          </svg>
+          <span>الانضمام إلى مجتمع الواتساب</span>
+        </a>
+        <button id="btn-register-another" type="button" class="btn btn-secondary">تسجيل طالب آخر</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible toast notification region -->
+  <div class="toast-region" aria-atomic="true">
+    <div id="toast-box" class="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span>
+      <button id="toast-close" type="button" class="toast-close" aria-label="إغلاق الإشعار">&times;</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>جميع الحقوق محفوظة &copy; <span id="footer-year">2026</span> <span id="footer-site-name">أكاديمية مستر إسلام - ICT</span> &bull; gvara.site</p>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

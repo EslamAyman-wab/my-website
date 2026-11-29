@@ -1,0 +1,67 @@
+/* Design tokens for gvara.site (WCAG 2.1 AA high-contrast EdTech palette) */
+:root {
+  /* Brand & semantic colors (all text pairings >= 4.5:1 contrast ratio) */
+  --color-primary: #0f4c81;
+  --color-primary-hover: #0a365c;
+  --color-primary-soft: #e8f1fa;
+  --color-primary-ring: rgba(15, 76, 129, 0.28);
+
+  --color-prep: #0f766e;
+  --color-prep-soft: #e6f6f4;
+
+  --color-bg: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f8fafc;
+
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-border: #cbd5e1;
+  --color-border-hover: #94a3b8;
+
+  --color-error: #b91c1c;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-error-ring: rgba(185, 28, 28, 0.2);
+
+  --color-success: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
+
+  --color-whatsapp: #157347;
+  --color-whatsapp-hover: #105c38;
+
+  /* Typography */
+  --font-sans: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --text-xs: 0.78rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.98rem;
+  --text-lg: 1.1rem;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 12px 28px rgba(15, 76, 129, 0.14);
+  --shadow-toast: 0 12px 32px rgba(15, 23, 42, 0.16);
+
+  /* Motion */
+  --transition-fast: 160ms ease;
+  --transition-normal: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout width */
+  --container-max: 760px;
+}

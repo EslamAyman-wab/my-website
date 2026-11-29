@@ -1,0 +1,89 @@
+name: Validate and Deploy to Vercel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  validate-and-deploy:
+    name: Validate, Build & Deploy Production
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate JSON, JavaScript syntax, standards & payload size
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const cp = require("node:child_process");
+
+            for (const jsonFile of ["package.json", "vercel.json", "manifest.json"]) {
+              JSON.parse(fs.readFileSync(jsonFile, "utf8"));
+            }
+
+            const jsFiles = [
+              "js/config.js",
+              "js/state.js",
+              "js/validators.js",
+              "js/api.js",
+              "js/ui.js",
+              "js/main.js",
+              "sw.js",
+              "scripts/build.mjs"
+            ];
+
+            for (const file of jsFiles) {
+              const args = file === "sw.js" ? ["--check", file] : ["--input-type=module", "--check"];
+              if (file === "sw.js") {
+                cp.execFileSync("node", args, { stdio: "inherit" });
+              } else {
+                cp.execFileSync("node", args, { input: fs.readFileSync(file, "utf8"), stdio: ["pipe", "inherit", "inherit"] });
+              }
+            }
+
+            const frontendJs = jsFiles.filter((f) => f.startsWith("js/") || f === "sw.js");
+            for (const file of frontendJs) {
+              const content = fs.readFileSync(file, "utf8");
+              if (/\bvar\b/.test(content)) throw new Error("Disallowed var keyword in " + file);
+              if (/console\.log\b/.test(content)) throw new Error("Disallowed console.log in " + file);
+            }
+
+            const appFiles = [
+              "index.html",
+              ...fs.readdirSync("css").map((f) => path.join("css", f)),
+              ...fs.readdirSync("js").map((f) => path.join("js", f))
+            ];
+            const totalBytes = appFiles.reduce((sum, f) => sum + fs.statSync(f).size, 0);
+            if (totalBytes >= 81920) {
+              throw new Error("Total HTML+CSS+JS payload exceeds 80 KB: " + totalBytes);
+            }
+          '
+
+      - name: Build production bundle with injected environment variables
+        env:
+          FORM_ENDPOINT: ${{ secrets.FORM_ENDPOINT }}
+          FORM_FIELDS_MAP: ${{ secrets.FORM_FIELDS_MAP }}
+          SITE_NAME: ${{ secrets.SITE_NAME }}
+          WHATSAPP_COMMUNITY_URL: ${{ secrets.WHATSAPP_COMMUNITY_URL }}
+          SCHOOLS: ${{ secrets.SCHOOLS }}
+        run: npm run build
+
+      - name: Deploy to Vercel Production
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          npx vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx vercel build --prod --token="$VERCEL_TOKEN"
+          npx vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"

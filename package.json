@@ -1,0 +1,14 @@
+{
+  "name": "gvara-ict-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Student registration portal for Mr. Islam ICT Academy (gvara.site)",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
