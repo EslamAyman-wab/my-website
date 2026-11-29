@@ -296,7 +296,7 @@ The rebuild was executed in six sequential phases:
 
 - **File Path & Role:** `/vercel.json` — Vercel platform configuration controlling clean URLs, build/output directories, security headers, and static asset caching.
 - **Key Contents / Exports / Selectors:**
-  - `cleanUrls: true`, `trailingSlash: false`, `buildCommand: "npm run build"`, `outputDirectory: "dist"`.
+  - `framework: null` (explicitly overrides any saved Next.js dashboard preset), `installCommand: "true"` (skips unnecessary `npm install`), `buildCommand: "npm run build"`, `outputDirectory: "dist"`, `cleanUrls: true`, `trailingSlash: false`.
   - Global security headers (`/(.*)`): `Content-Security-Policy` (whitelisting `'self'`, Google Fonts, and Google Apps Script / Forms submission endpoints, plus `'unsafe-inline'` for the injected `window.ENV` script), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, and `Permissions-Policy`.
   - Asset cache rules for `/sw.js` (`max-age=0, must-revalidate`), `/manifest.json`, and `/(css|js)/(.*)`.
 - **Interactions & Dependencies:** Read by Vercel during deployment and validated by `.github/workflows/deploy.yml`; invokes `npm run build` (`scripts/build.mjs`).
@@ -308,7 +308,7 @@ The rebuild was executed in six sequential phases:
 
 - **File Path & Role:** `/package.json` — Minimal ES-module project manifest exposing local dev and production build commands with zero runtime or dev dependencies.
 - **Key Contents / Exports / Selectors:**
-  - `"type": "module"`, `"private": true`, `"engines": { "node": ">=18.0.0" }`.
+  - `"type": "module"`, `"private": true` (omits `engines.node` so Vercel uses its active LTS Node.js runtime without auto-upgrade warnings).
   - `"scripts"`: `"dev": "npx serve . -l 3000"` and `"build": "node scripts/build.mjs"`.
 - **Interactions & Dependencies:** Invoked by developers locally, by Vercel (`vercel.json`), and by GitHub Actions (`.github/workflows/deploy.yml`).
 - **Edge Cases & Safeguards Handled:** Zero `dependencies`/`devDependencies` prevents supply-chain bloat and eliminates slow `npm install` steps in CI/CD.
